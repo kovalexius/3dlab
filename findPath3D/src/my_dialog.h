@@ -2,12 +2,15 @@
 #define __MY_DIALOG__H
 
 #include <QtGui>
+#include <QDialog>
+#include <QGridLayout>
+#include <QPushButton>
 
 class MyDialog : public QDialog
 {
 	Q_OBJECT
 public:
-	MyDialog(QWidget *parent = 0, Qt::WFlags flags = 0);
+	MyDialog(QWidget *parent = 0, Qt::WindowFlags  flags = 0);
 	virtual ~MyDialog();
 
 private slots:

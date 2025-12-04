@@ -7,11 +7,12 @@
 			Классы описывающие вспомогательные типы для построения карты
     @details  */
 //------------------------------------------------------------------------------
-#ifndef HEIGHTMAP_H
-#define HEIGHTMAP_H
+#pragma once
 
 #include <memory>
+
 #include "Geometry.h"
+#include <vector2d.h>
 
 
 //------------------------------------------------------------------------------
@@ -83,5 +84,3 @@ private:
     int m_colnum;
     float m_ground;
 };
-
-#endif

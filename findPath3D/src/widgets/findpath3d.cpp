@@ -1,31 +1,62 @@
 #include "findpath3d.h"
 #include "fileMapReader.h"
 
-using namespace std;
+#include <QFileDialog>
+#include <QVBoxLayout>
+#include <QHBoxLayout>
+#include <QPushButton>
+#include <QScrollArea>
 
-findPath3D::findPath3D(QWidget *parent, Qt::WFlags flags)
-	: QMainWindow(parent, flags)
+#include <list>
+
+findPath3D::findPath3D(QWidget *parent, Qt::WindowFlags flags)
+	: QMainWindow(parent, flags),
+	scn(nullptr)
 {
-	ui.setupUi(this);
+	//ui.setupUi(this);
 
-	centralWidget = new QWidget;
+	centralWidget = new QWidget(this);
+	QVBoxLayout* mainLayout = new QVBoxLayout(centralWidget);
+	centralWidget->setLayout( mainLayout );
 
-	scn = 0;
+	QHBoxLayout* hboxLayout = new QHBoxLayout(centralWidget);
+
+	QPushButton* pButtonOpen = new QPushButton("Открыть карту", centralWidget);
+	hboxLayout->addWidget(pButtonOpen);
+
+	m_label = new QLabel(centralWidget);
+	m_label->setMinimumSize(400, 0);
+	hboxLayout->addWidget(m_label);
+
+	QPushButton* pButtonGenerate = new QPushButton("Отобразить карту", centralWidget);
+	hboxLayout->addWidget(pButtonGenerate);
+
+	m_lineEdit = new QLineEdit(centralWidget);
+	hboxLayout->addWidget(m_lineEdit);
+
+	QPushButton* pButtonFind = new QPushButton("Найти путь", centralWidget);
+	hboxLayout->addWidget(pButtonFind);
+
+	mainLayout->addLayout(hboxLayout);
+
+	QScrollArea* sa = new QScrollArea(centralWidget);
+
+	mainLayout->addWidget(sa);
+
 	vw = new GLMapView(this);
+	sa->setWidget( vw );
+	sa->setWidgetResizable( true );
 
-	centralWidget->setLayout( ui.mainLayout );
-	setCentralWidget( centralWidget );
-	ui.sa->setWidget( vw );
-	ui.sa->setWidgetResizable( true );
+	setCentralWidget(centralWidget);
 
-	connect( ui.pButtonOpen, SIGNAL( clicked() ), this, SLOT( onMapOpen() ) );
-	connect( ui.pButtonGenerate, SIGNAL( clicked()), this, SLOT(onMapCreate()) );
-	connect( ui.pButtonFind, SIGNAL( clicked() ), this, SLOT( onFindPath() ) );
+	connect( pButtonOpen, SIGNAL( clicked() ), this, SLOT( onMapOpen() ) );
+	connect( pButtonGenerate, SIGNAL( clicked()), this, SLOT(onMapCreate()) );
+	connect( pButtonFind, SIGNAL( clicked() ), this, SLOT( onFindPath() ) );
 }
 
 findPath3D::~findPath3D()
 {
-	delete vw;
+	//delete vw;
 }
 
 
@@ -35,7 +66,7 @@ void findPath3D::onMapOpen()
     m_filePath = QFileDialog::getOpenFileName( this, tr("Open MAP"),
                                                "",   tr("MAP (*.map)") );
 	if(!m_filePath.isEmpty())
-		ui.label->setText( m_filePath );
+		m_label->setText( m_filePath );
 }
 
 void findPath3D::onFindPath()
@@ -45,7 +76,7 @@ void findPath3D::onFindPath()
 	
 	if( vw->getPoints( begin, end ) )
 	{
-		list<Vector3D> lVecs;
+		std::list<Vector3D> lVecs;
 		if( scn->FindPath( lVecs, begin, end ) )
 		{
 			for( auto it = lVecs.begin(); it != lVecs.end(); it++ )
@@ -59,7 +90,7 @@ void findPath3D::onMapCreate()
 {
 	try
 	{
-		QString str = ui.lineEdit->text();
+		QString str = m_lineEdit->text();
 		float h = str.toFloat();
 
 		HeightMap hmap;

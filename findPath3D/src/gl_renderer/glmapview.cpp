@@ -1,22 +1,19 @@
-﻿#include <iostream>
-#include "glmapview.h"
+﻿#include "glmapview.h"
 
-using namespace std;
+#include <iostream>
 
-
-
-
-
+#include <QMessageBox>
+//#include <QGLFormat>
 
 GLMapView::GLMapView(QWidget *parent): m_time(0), m_dtime(1)
 {
-	QGLFormat glFormat;
-	glFormat.setRgba(true);
-	glFormat.setRedBufferSize(8);
-	glFormat.setGreenBufferSize(8);
-	glFormat.setBlueBufferSize(8);
-	glFormat.setAlphaBufferSize(8);
-    ::QGLWidget(glFormat,parent);
+	//QGLFormat glFormat	;
+	//glFormat.setRgba(true)	;
+	//glFormat.setRedBufferSize(8)	;
+	//glFormat.setGreenBufferSize(8)	;
+	//glFormat.setBlueBufferSize(8)	;
+	//glFormat.setAlphaBufferSize(8);
+	//::QOpenGLWidget(glFormat,parent);
 
 	waterTriVBO = 0;
 	waterNormVBO = 0;
@@ -67,27 +64,27 @@ GLMapView::~GLMapView()
 		glDeleteBuffers( 1, &objUvVBO );
 }
 
-void GLMapView::AddObject( const shared_ptr<MeshObject> & ob )
+void GLMapView::AddObject(const std::shared_ptr<MeshObject> & ob )
 {
 	objects.insert( ob );	// deprecated если VBO
 }
 
-void GLMapView::AddObstacle( const shared_ptr<MeshObstacle> & ob )
+void GLMapView::AddObstacle(const std::shared_ptr<MeshObstacle> & ob )
 {
 	obstacles.insert( ob );
 }
 
-void GLMapView::AddWaterObject( const shared_ptr<MeshObject> &wr )
+void GLMapView::AddWaterObject(const std::shared_ptr<MeshObject> &wr )
 {
 	waterObject = wr;
 }
 
-void GLMapView::AddWaterObstacle( const shared_ptr<MeshObstacle> &wr )
+void GLMapView::AddWaterObstacle(const std::shared_ptr<MeshObstacle> &wr )
 {
 	waterObstacle = wr;
 }
 
-void GLMapView::RemoveObject( const shared_ptr<MeshObject> & ob )
+void GLMapView::RemoveObject(const std::shared_ptr<MeshObject> & ob )
 {
 	objects.erase( ob );
 }
@@ -114,9 +111,9 @@ void GLMapView::StartRender()
 
 void GLMapView::initObjectsVBO()
 {
-	vector<float> verts;
-	vector<float> norms;
-	vector<float> uvs;
+	std::vector<float> verts;
+	std::vector<float> norms;
+	std::vector<float> uvs;
 
 	for( auto it = objects.begin(); it != objects.end(); it++ )
 	{
@@ -210,9 +207,9 @@ void GLMapView::initObjectsVBO()
 
 void GLMapView::initWaterVBO()
 {
-	vector<float> verts;
-	vector< float > norms;
-	vector<float> uvs;
+	std::vector<float> verts;
+	std::vector< float > norms;
+	std::vector<float> uvs;
 
 	auto curSet = waterObject->tris;
 	for( auto itTri = curSet.begin(); itTri != curSet.end(); itTri++ )
@@ -337,7 +334,8 @@ void GLMapView::renderFrame()
 	glGetDoublev( GL_MODELVIEW_MATRIX, vMatrix.getPtr() ); 
 	doOpacityRender();
 
-	updateGL();
+	//updateGL();
+	paintGL();
 }
 
 void GLMapView::paintGL()
@@ -444,7 +442,7 @@ void GLMapView::mousePressEvent( QMouseEvent *event )
 		gluUnProject( x, y, 0.0, vMatrix.getPtr(), pMatrix.getPtr(), view, &xObj, &yObj, &zObj );
 		Vector3D P1(xObj, yObj, zObj);
 		Vector3D dst;
-		shared_ptr<Poly> face;
+		std::shared_ptr<Poly> face;
 		if (waterObstacle->FullIntersectRay(dst, face, m_pCamera, P1))
 			beginP.setPosition( Vector3D( dst.m_x, dst.m_y, dst.m_z ) );
 		else
@@ -460,7 +458,7 @@ void GLMapView::mousePressEvent( QMouseEvent *event )
 		gluUnProject( x, y, 0.0, vMatrix.getPtr(), pMatrix.getPtr(), view, &xObj, &yObj, &zObj );
 		Vector3D P1( xObj, yObj, zObj );
 		Vector3D dst;
-		shared_ptr<Poly> face;
+		std::shared_ptr<Poly> face;
 		if (waterObstacle->FullIntersectRay(dst, face, m_pCamera, P1))
 			endP.setPosition( Vector3D( dst.m_x, dst.m_y, dst.m_z ) );
 		else

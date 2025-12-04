@@ -1,11 +1,12 @@
-﻿#ifndef GLMAPVIEW_H
-#define GLMAPVIEW_H
+﻿#pragma once
 
-#include <QGLWidget>
+#include <QObject>
+#include <QOpenGLWidget>
 #include <QtCore>
 #include <QtGui>
 #include <list>
 #include <ctime>
+#include <memory>
 
 #include <Geometry.h>
 #include "../kfp_algo/MeshObject.h"
@@ -39,7 +40,7 @@ struct CheckPoint
 	float color[4];
 };
 
-class GLMapView : public QGLWidget
+class GLMapView : public QOpenGLWidget
 {
 	Q_OBJECT
 public:
@@ -128,5 +129,3 @@ public slots:
 	void renderFrame();
 
 };
-
-#endif // GLMAPVIEW_H

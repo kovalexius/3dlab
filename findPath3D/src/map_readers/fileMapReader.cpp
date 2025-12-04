@@ -1,57 +1,55 @@
-#include <set>
-#include <limits>
-
 #include "fileMapReader.h"
 
-using namespace std;
+#include <string>
+#include <fstream>
+#include <vector>
+#include <limits>
+
+#include <vector2d.h>
 
 #ifdef _WIN32
-void readMap( const wchar_t* filename, 
-              HeightMap &cells )
+void readMap(const wchar_t* filename, 
+             HeightMap &cells )
 #else
 void readMap(const char* filename, 
             HeightMap &cells)
 #endif
 {
-  wstreambuf* backup = wcin.rdbuf();
-  wifstream f;
-  f.open( filename );
-  if (!f.is_open())
-    throw custom_exception( std::string("file not exist") );
-  wcin.rdbuf(f.rdbuf());
+	std::wstreambuf* backup = std::wcin.rdbuf();
+	std::wifstream file;
+	file.open(filename);
+	if (!file.is_open())
+		throw custom_exception( std::string("file not exist") );
+	std::wcin.rdbuf(file.rdbuf());
 
-  vector<HMPoint> points;
-  float step;
-  Vector2D min;
-  Vector2D max;
-  f >> step;
-  min.x = min.y = std::numeric_limits<float>::max();
-  max.x = max.y = std::numeric_limits<float>::min();
-  while (!f.eof())
-  {
-    float x, h, y;
-    f >> x >> h >> y;
-    points.push_back(HMPoint(x, h, y));
-    if (x < min.x)
-      min.x = x;
-    if (x > max.x)
-      max.x = x;
-    if (y < min.y)
-      min.y = y;
-    if (y > max.y)
-      max.y = y;
-  }
-  wcin.rdbuf(backup);
+	std::vector<HMPoint> points;
+	float step;
+	Vector2D min;
+	Vector2D max;
+	file >> step;
+	min.x = min.y = std::numeric_limits<float>::max();
+	max.x = max.y = std::numeric_limits<float>::min();
+	while (!file.eof())
+	{
+		float x, h, y;
+		file >> x >> h >> y;
+		points.push_back(HMPoint(x, h, y));
+		if (x < min.x)
+			min.x = x;
+		if (x > max.x)
+			max.x = x;
+		if (y < min.y)
+			min.y = y;
+		if (y > max.y)
+			max.y = y;
+	}
+	std::wcin.rdbuf(backup);
 
-  cells.init(points, step, min, max);
+	cells.init(points, step, min, max);
 }
 
-custom_exception::custom_exception( const std::string& message )
+custom_exception::custom_exception(const std::string& _message):
+	std::runtime_error(_message.c_str())
 {
-  m_message = message;
 }
 
-const char* custom_exception::what() const noexcept
-{
-  return m_message.c_str();
-}

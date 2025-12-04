@@ -1,20 +1,13 @@
+#pragma once
 
-#include <fstream>
-#include <iostream>
 #include <string>
-#include <vector>
+#include <stdexcept>
+
+#include "Heightmap.h"
 
 #ifdef _MSC_VER
 #define noexcept
 #endif
-
-#include <locale>
-
-#include <set>
-#include <exception>
-
-#include <memory>
-#include "Heightmap.h"
 
 //! Читает карту из файла 
 /*! Вход:     
@@ -22,16 +15,13 @@
    Выход:
             height_map - двумерный массив объектов типа Cell */
 #ifdef _WIN32
-void readMap( const wchar_t* filename, HeightMap &height_map );
+void readMap(const wchar_t* filename, HeightMap &height_map);
 #else
-void readMap( const char* filename, HeightMap &height_map );
+void readMap(const char* filename, HeightMap &height_map);
 #endif
 
-class custom_exception : public std::exception
+class custom_exception : public std::runtime_error
 {
 public:
 	custom_exception(const std::string& message);
-	virtual const char* what() const noexcept override;
-protected:
-	std::string m_message;
 };

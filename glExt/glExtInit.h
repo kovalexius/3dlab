@@ -12,7 +12,7 @@
 #include "GL/glu.h"
 #include "GL/glext.h"
 
-#if (_MSC_VER == 1600) || (_MSC_VER == 1800 )
+#if (_WIN32)
 #define OGL_EXT
 #endif
 

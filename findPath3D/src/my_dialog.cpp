@@ -1,6 +1,6 @@
 #include "my_dialog.h"
 
-MyDialog::MyDialog(QWidget* _parent, Qt::WFlags _flags) : 
+MyDialog::MyDialog(QWidget* _parent, Qt::WindowFlags  _flags) :
 												QDialog(_parent, _flags)
 {
 	m_grid = new QGridLayout(this);

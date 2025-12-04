@@ -1,10 +1,10 @@
-#include <QtGui/QApplication>
+#include <QApplication>
 #include <iostream>
 
 #include "widgets/findpath3d.h"
 #include <Geometry.h>
 
-#include "my_dialog.h"
+//#include "my_dialog.h"
 
 class AA
 {
@@ -58,15 +58,14 @@ int main(int argc, char *argv[])
 #endif
 	setlocale(LC_ALL, "Rus");
 
-    QApplication a(argc, argv);
+    QApplication app(argc, argv);
 
-	MyDialog dlg;
-	dlg.exec();
+	//MyDialog dlg;
+	//dlg.exec();
+	//int result = dlg.result();
+	//std::cout << "result: " << result << std::endl;
 
-	int result = dlg.result();
-	std::cout << "result: " << result << std::endl;
-
-    findPath3D w;
-    w.show();
-    return a.exec();
+    findPath3D widget;
+    widget.show();
+    return app.exec();
 }
