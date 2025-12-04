@@ -3,18 +3,9 @@
 #include <iostream>
 
 #include <QMessageBox>
-//#include <QGLFormat>
 
 GLMapView::GLMapView(QWidget *parent): m_time(0), m_dtime(1)
 {
-	//QGLFormat glFormat	;
-	//glFormat.setRgba(true)	;
-	//glFormat.setRedBufferSize(8)	;
-	//glFormat.setGreenBufferSize(8)	;
-	//glFormat.setBlueBufferSize(8)	;
-	//glFormat.setAlphaBufferSize(8);
-	//::QOpenGLWidget(glFormat,parent);
-
 	waterTriVBO = 0;
 	waterNormVBO = 0;
 	waterUvVBO = 0;
@@ -314,6 +305,11 @@ void GLMapView::removeCheckPoints()
 
 void GLMapView::renderFrame()
 {
+	update();
+}
+
+void GLMapView::paintGL()
+{
 	calculateCamera();
 
 	glMatrixMode(GL_MODELVIEW);
@@ -321,26 +317,20 @@ void GLMapView::renderFrame()
 
 	GLfloat lightPos0[4] = { (GLfloat)m_pCamera.m_x, (GLfloat)m_pCamera.m_y, (GLfloat)m_pCamera.m_z, 1.0 };
 	Vector3D dir = m_tCamera - m_pCamera;
-	GLfloat lightDir0[3]={ (GLfloat)dir.m_x, (GLfloat)dir.m_y, (GLfloat)dir.m_z };
+	GLfloat lightDir0[3] = { (GLfloat)dir.m_x, (GLfloat)dir.m_y, (GLfloat)dir.m_z };
 	glLightfv(GL_LIGHT0, GL_POSITION, lightPos0);				//
-	glLightfv(GL_LIGHT0, GL_SPOT_DIRECTION,lightDir0);	//
+	glLightfv(GL_LIGHT0, GL_SPOT_DIRECTION, lightDir0);	//
 
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 	glMatrixMode(GL_MODELVIEW);
 	glLoadIdentity();
-	gluLookAt(m_pCamera.m_x, m_pCamera.m_y, m_pCamera.m_z, 
-				m_tCamera.m_x, m_tCamera.m_y, m_tCamera.m_z, 
-				m_upCamera.m_x, m_upCamera.m_y, m_upCamera.m_z);	// Установка камеры
-	glGetDoublev( GL_MODELVIEW_MATRIX, vMatrix.getPtr() ); 
+	gluLookAt(m_pCamera.m_x, m_pCamera.m_y, m_pCamera.m_z,
+		m_tCamera.m_x, m_tCamera.m_y, m_tCamera.m_z,
+		m_upCamera.m_x, m_upCamera.m_y, m_upCamera.m_z);	// Установка камеры
+	glGetDoublev(GL_MODELVIEW_MATRIX, vMatrix.getPtr());
 	doOpacityRender();
 
-	//updateGL();
-	paintGL();
-}
-
-void GLMapView::paintGL()
-{
-	
+	QOpenGLWidget::paintGL();
 }
 
 void GLMapView::initializeGL()
